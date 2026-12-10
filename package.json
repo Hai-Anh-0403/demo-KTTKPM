@@ -1,0 +1,24 @@
+{
+  "name": "diennuoc-camera",
+  "version": "1.0.0",
+  "description": "ĐIỆN NƯỚC CAMERA - Website bán camera an ninh & thiết bị điện nước",
+  "scripts": {
+    "start": "node backend/index.js",
+    "dev": "node start.js",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend start",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "test": "npm --prefix backend test",
+    "test:coverage": "npm --prefix backend run test:coverage",
+    "lint": "npm --prefix frontend run lint",
+    "build": "npm --prefix backend ci && npm --prefix frontend ci && npm --prefix frontend run build"
+  },
+  "keywords": [
+    "camera",
+    "ecommerce",
+    "react",
+    "nodejs"
+  ],
+  "author": "CameraTD",
+  "license": "MIT"
+}

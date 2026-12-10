@@ -1,0 +1,109 @@
+[
+  {
+    "id": "sp-1790043631143",
+    "name": "Aptomat Panasonic BBD",
+    "brand": "TD",
+    "category": "Thiết bị điện",
+    "subTitle": "",
+    "unit": "chiếc",
+    "featured": false,
+    "image": "/images/cat_style_new/prod_1.png",
+    "images": [
+      "/images/cat_style_new/prod_1.png"
+    ],
+    "noiBat": [],
+    "description": "",
+    "highlights": [],
+    "specs": {},
+    "huongDan": [],
+    "baoHanh": {
+      "thoiGian": "",
+      "doiTra": ""
+    },
+    "thongTin": [
+      {
+        "tieuDe": "thông số kĩ thuật",
+        "noiDung": [
+          "svdbrgbevccưvv"
+        ]
+      },
+      {
+        "tieuDe": "chính sách bảo hành",
+        "noiDung": [
+          "vfvncsdsjvnv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sp-1790043631131",
+    "name": "Camera Imou Ranger 2",
+    "brand": "TD",
+    "category": "Thiết bị mạng",
+    "subTitle": "",
+    "unit": "chiếc",
+    "featured": false,
+    "image": "/images/cat_style_new/prod_1.png",
+    "images": [
+      "/images/cat_style_new/prod_1.png"
+    ],
+    "noiBat": [],
+    "description": "",
+    "highlights": [],
+    "specs": {},
+    "huongDan": [],
+    "baoHanh": {
+      "thoiGian": "",
+      "doiTra": ""
+    },
+    "thongTin": [
+      {
+        "tieuDe": "Thông tin sản phẩm",
+        "noiDung": [
+          "Độ phân giải 2K",
+          "Xoay 360 độ giám sát toàn cảnh",
+          "Có màu vào ban đêm",
+          "Phát hiện dáng người sử dụng công nghệ AI",
+          "chiều",
+          "Hỗ trợ lên đến 12 điểm preset",
+          "Hỗ trợ 3 chế độ hoạt động: màu ban đêm hồng ngoại ban đêm màu thông minh",
+          "Cảnh báo bằng còi báo động và đèn chớp",
+          "Hồng ngoại 30m đèn trợ sáng 20m",
+          "Thiết kế chống chịu thời tiết",
+          "Công nghệ video H.265",
+          "Tích hợp thông minh với Google Assistant & Amazon Alexa",
+          "Hỗ trợ thẻ MicroSD (lên đến 512 GB) & dịch vụ lưu trữ EZVIZ CloudPlay"
+        ]
+      },
+      {
+        "tieuDe": "kết nối",
+        "noiDung": [
+          "Nguồn DC 12V/1A",
+          "Tiêu chuẩn chống nước IP65"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sp-1790043631113",
+    "name": "Camera Hikvision DS-2CD1327G0",
+    "brand": "TD",
+    "category": "Thiết bị mạng",
+    "subTitle": "",
+    "unit": "chiếc",
+    "featured": false,
+    "image": "/images/cat_style_new/prod_1.png",
+    "images": [
+      "/images/cat_style_new/prod_1.png"
+    ],
+    "noiBat": [],
+    "description": "",
+    "highlights": [],
+    "specs": {},
+    "huongDan": [],
+    "baoHanh": {
+      "thoiGian": "",
+      "doiTra": ""
+    }
+  }
+]
