@@ -16,10 +16,7 @@ export default function ProductCard({
   return (
     <div
       className="store-product-card"
-      role="link"
-      tabIndex={0}
       onClick={() => onViewDetails(product)}
-      onKeyDown={(e) => { if (e.key === 'Enter') onViewDetails(product); }}
       style={{ cursor: 'pointer' }}
     >
       {/* Product Image */}
@@ -38,6 +35,8 @@ export default function ProductCard({
         <img
           src={product.image}
           alt={product.name}
+          width="180"
+          height="140"
           loading={isAboveFold ? 'eager' : 'lazy'}
           fetchPriority={isAboveFold ? 'high' : 'auto'}
           decoding="async"
@@ -76,7 +75,7 @@ export default function ProductCard({
       {/* Subtitle / Spec snippet */}
       <p style={{
         fontSize: '0.76rem',
-        color: '#94a3b8',
+        color: '#64748b',
         marginBottom: '6px',
         display: '-webkit-box',
         WebkitLineClamp: 2,

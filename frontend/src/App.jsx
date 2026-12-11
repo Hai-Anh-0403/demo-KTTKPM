@@ -6,8 +6,6 @@ import ProductCard from './components/ProductCard';
 import BottomBanner from './components/BottomBanner';
 import MobileBottomNav from './components/MobileBottomNav';
 import Footer from './components/Footer';
-import ProjectDiary from './components/ProjectDiary';
-import GiaiTri from './components/GiaiTri';
 import PromoTicker from './components/PromoTicker';
 import DichVu from './components/DichVu';
 import NutLienHe from './components/NutLienHe';
@@ -15,11 +13,13 @@ import { api } from './utils/api';
 import { useDanhMuc, iconDanhMuc } from './utils/danhMuc';
 import { gomAnhTheoDanhMuc } from './utils/anhChay';
 
-// Tach khoi bundle dau: 3 man nay chi tai khi nguoi dung thuc su mo den,
-// nho vay trang chu khong phai tai ~70KB code khong dung toi.
+// Tach khoi bundle dau: cac man va muc duoi trang chi tai khi can,
+// giup giam dung luong JS ban dau va cai thien chi so Lighthouse.
 const ProductDetailPage = lazy(() => import('./components/ProductDetailPage'));
 const ComparisonModal = lazy(() => import('./components/ComparisonModal'));
 const ProductsPage = lazy(() => import('./components/ProductsPage'));
+const ProjectDiary = lazy(() => import('./components/ProjectDiary'));
+const GiaiTri = lazy(() => import('./components/GiaiTri'));
 import { Flame, ArrowRight, Check, Info, SlidersHorizontal, X } from 'lucide-react';
 
 export default function App() {
@@ -301,6 +301,7 @@ export default function App() {
 
           {/* Main Catalog Section */}
           <main ref={productsRef} className="container" style={{ flex: 1, paddingTop: '10px' }}>
+            <h1 className="sr-only">Thiết bị Điện - Nước - Camera SmartHome T&amp;D</h1>
             {/* Dịch vụ thi công: còn là bản demo (ảnh tạm) nên chỉ hiện khi chạy trên máy (npm run dev),
                 web thật chưa hiện. Xong demo thì bỏ điều kiện import.meta.env.DEV */}
             {import.meta.env.DEV && <DichVu />}
@@ -428,11 +429,11 @@ export default function App() {
               </div>
             )}
 
-            {/* Nhật ký thi công */}
-            <ProjectDiary />
-
-            {/* Hậu trường thi công (ảnh/video giải trí) */}
-            <GiaiTri />
+            {/* Nhật ký thi công & Hậu trường thi công (tải lười dưới màn hình đầu) */}
+            <Suspense fallback={null}>
+              <ProjectDiary />
+              <GiaiTri />
+            </Suspense>
 
             {/* Bottom Banner on Desktop */}
             <div className="desktop-only">

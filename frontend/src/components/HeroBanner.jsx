@@ -64,7 +64,10 @@ export default function HeroBanner({ onSelectCategory, onViewCatalog }) {
               <div key={i} style={{ flex: '0 0 100%', position: 'relative', overflow: 'hidden' }}>
                 <img
                   src={src}
-                  alt="SmartHome T&D Banner"
+                  alt={`SmartHome T&D Banner ${i + 1}`}
+                  width="2159"
+                  height="728"
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : undefined}
                   decoding="async"
                   style={{ position: 'relative', width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
