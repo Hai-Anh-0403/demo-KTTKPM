@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { api } from '../utils/api';
 
 // Server cache ảnh 1 năm: đổi số v khi thay ảnh slide để trình duyệt tải lại
-const SLIDES = [1, 2, 3, 4].map((n) => `/images/slide_${n}.jpg?v=2`);
+const SLIDES = [1, 2, 3, 4].map((n) => ({
+  src: `/images/slide_${n}.webp?v=2`,
+  srcSet: `/images/slide_${n}_m.webp?v=2 720w, /images/slide_${n}.webp?v=2 1400w`
+}));
 
 export default function HeroBanner({ onSelectCategory, onViewCatalog }) {
   // Anh banner thay duoc trong trang quan tri
@@ -12,7 +15,7 @@ export default function HeroBanner({ onSelectCategory, onViewCatalog }) {
   }, []);
 
   // Trượt từ phải sang trái; ảnh đầu được nhân bản ở cuối để vòng lặp không trượt ngược
-  const slides = banner ? [banner] : SLIDES;
+  const slides = banner ? [{ src: banner }] : SLIDES;
   const track = slides.length > 1 ? [...slides, slides[0]] : slides;
   const [idx, setIdx] = useState(0);
   const [anim, setAnim] = useState(true);
@@ -60,13 +63,15 @@ export default function HeroBanner({ onSelectCategory, onViewCatalog }) {
               transition: anim ? 'transform 0.7s ease' : 'none'
             }}
           >
-            {track.map((src, i) => (
+            {track.map((item, i) => (
               <div key={i} style={{ flex: '0 0 100%', position: 'relative', overflow: 'hidden' }}>
                 <img
-                  src={src}
+                  src={item.src}
+                  srcSet={item.srcSet}
+                  sizes={item.srcSet ? '(max-width: 768px) 100vw, 1200px' : undefined}
                   alt={`SmartHome T&D Banner ${i + 1}`}
-                  width="2159"
-                  height="728"
+                  width="1400"
+                  height="473"
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : undefined}
                   decoding="async"
