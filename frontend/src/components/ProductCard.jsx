@@ -1,10 +1,13 @@
 import React from 'react';
+import { SlidersHorizontal, Check } from 'lucide-react';
 import { GiaDuTinh } from '../utils/sanPham';
 
 export default function ProductCard({
   product,
   index = 0,
-  onViewDetails
+  onViewDetails,
+  isCompared = false,
+  onToggleCompare
 }) {
   // 4 anh dau nam ngay trong man hinh dau tien -> tai ngay, dung lazy.
   // loading="lazy" tren anh trong viewport lam trinh duyet hoan tai => LCP cham.
@@ -85,13 +88,13 @@ export default function ProductCard({
 
       <GiaDuTinh g={product.giaDuTinh} gon />
 
-      {/* Xem chi tiet */}
-      <div style={{ marginTop: 'auto' }}>
+      {/* Xem chi tiet & So sanh */}
+      <div className="card-actions" style={{ marginTop: 'auto', display: 'flex', gap: '6px', paddingTop: '6px' }}>
         <button
           type="button"
           className="btn-primary"
           style={{
-            width: '100%',
+            flex: 1,
             padding: '7px 8px',
             fontSize: '0.8rem',
             backgroundColor: '#0066cc',
@@ -100,6 +103,20 @@ export default function ProductCard({
         >
           <span>Xem chi tiết</span>
         </button>
+        {onToggleCompare && (
+          <button
+            type="button"
+            className={`btn-compare ${isCompared ? 'active' : ''}`}
+            title={isCompared ? 'Bỏ khỏi danh sách so sánh' : 'Thêm vào so sánh'}
+            aria-label={isCompared ? 'Bỏ so sánh' : 'So sánh sản phẩm'}
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleCompare(product);
+            }}
+          >
+            {isCompared ? <Check size={14} /> : <SlidersHorizontal size={14} />}
+          </button>
+        )}
       </div>
     </div>
   );

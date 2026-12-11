@@ -20,7 +20,7 @@ import { gomAnhTheoDanhMuc } from './utils/anhChay';
 const ProductDetailPage = lazy(() => import('./components/ProductDetailPage'));
 const ComparisonModal = lazy(() => import('./components/ComparisonModal'));
 const ProductsPage = lazy(() => import('./components/ProductsPage'));
-import { Flame, ArrowRight, Check, Info } from 'lucide-react';
+import { Flame, ArrowRight, Check, Info, SlidersHorizontal, X } from 'lucide-react';
 
 export default function App() {
   // Moi danh muc la 1 nhom o trang chu (danh sach do trang Quan tri > Danh muc quyet dinh)
@@ -34,7 +34,14 @@ export default function App() {
   const [viewingProduct, setViewingProduct] = useState(null);
 
   // Trang danh sach san pham: null = dang o trang chu, chuoi = danh muc dang mo
-  const [productsPageCat, setProductsPageCat] = useState(null);
+  // Ho tro truy cap truc tiep /san-pham (hoac ?danh-muc=...)
+  const docDanhMucTuUrl = () => {
+    if (window.location.pathname === '/san-pham') {
+      return new URLSearchParams(window.location.search).get('danh-muc') || 'Tất cả';
+    }
+    return null;
+  };
+  const [productsPageCat, setProductsPageCat] = useState(() => docDanhMucTuUrl());
 
   // ---- Điều hướng bằng lịch sử trình duyệt ----
   // Mỗi lần sang trang mới là 1 mục lịch sử: bấm "Quay lại" (hoặc vuốt/nút back của điện thoại)
@@ -49,11 +56,16 @@ export default function App() {
       apDung(st);   // đang ở đúng trang này rồi, không thêm mục lịch sử
       return;
     }
+    const urlMoi = st.v === 'detail'
+      ? `/#product=${st.product.id}`
+      : st.v === 'products'
+        ? (st.cat && st.cat !== 'Tất cả' ? `/san-pham?danh-muc=${encodeURIComponent(st.cat)}` : '/san-pham')
+        : '/';
     window.history.replaceState({ ...hienTai, y: window.scrollY }, '');   // nhớ vị trí cuộn trang đang rời
     window.history.pushState(
       { ...st, n: (hienTai.n || 0) + 1 },
       '',
-      st.v === 'detail' ? `#product=${st.product.id}` : window.location.pathname
+      urlMoi
     );
     apDung(st);
     window.scrollTo({ top: 0 });
@@ -63,7 +75,7 @@ export default function App() {
     if ((window.history.state?.n || 0) > 0) {
       window.history.back();
     } else {
-      window.history.replaceState({ v: 'home', n: 0 }, '', window.location.pathname);
+      window.history.replaceState({ v: 'home', n: 0 }, '', '/');
       apDung({ v: 'home' });
     }
   };
@@ -71,7 +83,13 @@ export default function App() {
 
   useEffect(() => {
     window.history.scrollRestoration = 'manual';
-    if (!window.history.state) window.history.replaceState({ v: 'home', n: 0 }, '');
+    if (!window.history.state) {
+      const catUrl = docDanhMucTuUrl();
+      window.history.replaceState(
+        catUrl !== null ? { v: 'products', cat: catUrl, n: 0 } : { v: 'home', n: 0 },
+        ''
+      );
+    }
     const khiLui = (e) => {
       const st = e.state || { v: 'home', n: 0 };
       apDung(st);
@@ -88,6 +106,22 @@ export default function App() {
 
   // Modals state
   const [isCompareOpen, setIsCompareOpen] = useState(false);
+
+  const toggleCompare = (product) => {
+    setCompareList((prev) => {
+      const exists = prev.some((p) => p.id === product.id);
+      if (exists) {
+        showToast(`Đã bỏ "${product.name}" khỏi so sánh`);
+        return prev.filter((p) => p.id !== product.id);
+      }
+      if (prev.length >= 3) {
+        showToast('Chỉ so sánh tối đa 3 sản phẩm cùng lúc', 'error');
+        return prev;
+      }
+      showToast(`Đã thêm "${product.name}" vào so sánh (${prev.length + 1}/3)`);
+      return [...prev, product];
+    });
+  };
 
   // Bam "Tài khoản" -> sang trang quan tri rieng (chua dang nhap thi hien trang dang nhap)
   const moQuanTri = () => window.location.assign('/admin');
@@ -244,6 +278,9 @@ export default function App() {
               onViewDetails={handleSelectProduct}
               onGoHome={veTrangChu}
               onBack={quayLai}
+              compareList={compareList}
+              onToggleCompare={toggleCompare}
+              onOpenCompare={() => setIsCompareOpen(true)}
             />
           </Suspense>
         </div>
@@ -369,6 +406,8 @@ export default function App() {
                         product={product}
                         index={gi * 4 + i}
                         onViewDetails={handleSelectProduct}
+                        isCompared={compareList.some((c) => c.id === product.id)}
+                        onToggleCompare={toggleCompare}
                       />
                     ))}
                   </div>
@@ -382,6 +421,8 @@ export default function App() {
                     product={product}
                     index={index}
                     onViewDetails={handleSelectProduct}
+                    isCompared={compareList.some((c) => c.id === product.id)}
+                    onToggleCompare={toggleCompare}
                   />
                 ))}
               </div>
@@ -431,6 +472,46 @@ export default function App() {
       {/* Nút Gọi / Zalo nổi ở góc dưới phải, trang nào của khách cũng có */}
       <NutLienHe />
 
+      {/* Thanh so sanh noi khi da chon >= 1 san pham */}
+      {compareList.length > 0 && !isCompareOpen && (
+        <div className="pp-compare-bar">
+          <div className="container pp-compare-bar-inner">
+            <div className="pp-compare-items">
+              {compareList.map((p) => (
+                <div key={p.id} className="pp-compare-chip">
+                  <img src={p.image} alt={p.name} />
+                  <span>{p.name}</span>
+                  <button
+                    type="button"
+                    aria-label={`Bỏ ${p.name}`}
+                    onClick={() => toggleCompare(p)}
+                  >
+                    <X size={13} />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="pp-compare-actions">
+              <button
+                type="button"
+                className="pp-compare-clear"
+                onClick={() => setCompareList([])}
+              >
+                Xóa hết
+              </button>
+              <button
+                type="button"
+                className="btn-primary pp-compare-open"
+                onClick={() => setIsCompareOpen(true)}
+              >
+                <SlidersHorizontal size={15} />
+                <span>So sánh ({compareList.length}/3)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Comparison Modal */}
       {isCompareOpen && (
         <Suspense fallback={null}>
@@ -439,6 +520,10 @@ export default function App() {
           onClose={() => setIsCompareOpen(false)}
           onRemoveFromCompare={(id) => setCompareList((prev) => prev.filter((p) => p.id !== id))}
           onClearCompare={() => setCompareList([])}
+          onViewDetails={(p) => {
+            setIsCompareOpen(false);
+            handleSelectProduct(p);
+          }}
         />
         </Suspense>
       )}
