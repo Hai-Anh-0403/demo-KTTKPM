@@ -264,9 +264,8 @@ export default function App() {
 
           {/* Main Catalog Section */}
           <main ref={productsRef} className="container" style={{ flex: 1, paddingTop: '10px' }}>
-            {/* Dịch vụ thi công: còn là bản demo (ảnh tạm) nên chỉ hiện khi chạy trên máy (npm run dev),
-                web thật chưa hiện. Xong demo thì bỏ điều kiện import.meta.env.DEV */}
-            {import.meta.env.DEV && <DichVu />}
+            {/* Dịch vụ thi công */}
+            <DichVu />
 
             {/* Category Section (Matching user design: DANH MỤC SẢN PHẨM + 4 cards) */}
             <CategoryFilter
