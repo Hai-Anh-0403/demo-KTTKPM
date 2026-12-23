@@ -80,9 +80,12 @@
   width: min(330px, 86vw);
   background: #fff;
   box-shadow: 8px 0 30px rgba(15, 23, 42, 0.16);
-  display: flex;
+  display: none;
   flex-direction: column;
   animation: qtTruotVao 0.2s ease-out;
+}
+.qt-menu.mo {
+  display: flex;
 }
 @keyframes qtTruotVao {
   from { transform: translateX(-100%); }
@@ -197,7 +200,41 @@
 .qt-menu-chan a:hover { background: #f8fafc; color: #0066cc; }
 .qt-menu-chan .dang-xuat:hover { background: #fef2f2; color: #dc2626; }
 
+.qt-khung-chinh {
+  width: 100%;
+}
 .qt-than { max-width: 1260px; margin: 0 auto; padding: 26px 16px 110px; }
+
+/* Máy tính / màn lớn: thanh điều hướng luôn hiển thị bên trái */
+@media (min-width: 961px) {
+  .qt-dau-trong { max-width: 100%; padding: 0 24px; }
+  .qt-ba-soc,
+  .qt-nen-menu,
+  .qt-menu-dau { display: none; }
+  .qt-khung-chinh {
+    display: flex;
+    align-items: flex-start;
+  }
+  .qt-menu {
+    position: sticky;
+    top: 60px;
+    bottom: auto;
+    z-index: 10;
+    width: 280px;
+    height: calc(100vh - 60px);
+    flex-shrink: 0;
+    display: flex;
+    border-right: 1px solid #e2e8f0;
+    box-shadow: none;
+    animation: none;
+  }
+  .qt-than {
+    flex: 1;
+    min-width: 0;
+    max-width: 1180px;
+    padding: 26px 24px 110px;
+  }
+}
 
 /* --- Tiêu đề trang --- */
 .qt-tieude {

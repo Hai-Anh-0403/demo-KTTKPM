@@ -2,35 +2,58 @@
   {
     "id": "sp-1790043631143",
     "name": "Aptomat Panasonic BBD",
-    "brand": "TD",
+    "brand": "Panasonic",
     "category": "Thiết bị điện",
-    "subTitle": "",
+    "loai": "Aptomat",
+    "subTitle": "MCB 1P/2P bảo vệ quá tải & ngắn mạch",
     "unit": "chiếc",
-    "featured": false,
+    "featured": true,
+    "giaDuTinh": {
+      "tu": 115000,
+      "den": 165000,
+      "ghiChu": "tùy dòng định mức"
+    },
     "image": "/images/cat_style_new/prod_1.png",
     "images": [
       "/images/cat_style_new/prod_1.png"
     ],
-    "noiBat": [],
-    "description": "",
-    "highlights": [],
-    "specs": {},
-    "huongDan": [],
+    "noiBat": [
+      { "icon": "zap", "nhan": "Dòng cắt", "giaTri": "6kA", "ghiChu": "Ngắt nhanh an toàn" },
+      { "icon": "shield", "nhan": "Tiêu chuẩn", "giaTri": "IEC 60898", "ghiChu": "Chính hãng Panasonic" }
+    ],
+    "description": "Aptomat Panasonic dòng BBD dùng cho tủ điện gia đình và văn phòng, độ bền cơ học cao, ngắt mạch chính xác khi quá tải hoặc chập điện.",
+    "highlights": [
+      "Tiếp điểm hợp kim bạc dẫn điện tốt, giảm phát nhiệt",
+      "Vỏ nhựa chống cháy, cách điện an toàn",
+      "Lắp đặt nhanh trên thanh DIN 35mm tiêu chuẩn"
+    ],
+    "specs": {
+      "Số cực": "1P / 2P",
+      "Dòng định mức": "16A - 32A",
+      "Dòng cắt ngắn mạch": "6kA",
+      "Điện áp": "230/400V AC",
+      "Xuất xứ": "Thái Lan"
+    },
+    "huongDan": [
+      "Ngắt nguồn tổng trước khi đấu nối vào thanh DIN",
+      "Siết chặt đầu cos dây pha và dây trung tính đúng lực"
+    ],
     "baoHanh": {
-      "thoiGian": "",
-      "doiTra": ""
+      "thoiGian": "12 tháng",
+      "doiTra": "Đổi mới trong 7 ngày nếu lỗi nhà sản xuất"
     },
     "thongTin": [
       {
-        "tieuDe": "thông số kĩ thuật",
+        "tieuDe": "Thông số kỹ thuật",
         "noiDung": [
-          "svdbrgbevccưvv"
+          "Số cực: 1P / 2P, dòng định mức 16A - 32A",
+          "Khả năng cắt ngắn mạch: 6kA theo chuẩn IEC 60898"
         ]
       },
       {
-        "tieuDe": "chính sách bảo hành",
+        "tieuDe": "Chính sách bảo hành",
         "noiDung": [
-          "vfvncsdsjvnv"
+          "Bảo hành chính hãng 12 tháng tại cửa hàng"
         ]
       }
     ]
@@ -38,48 +61,59 @@
   {
     "id": "sp-1790043631131",
     "name": "Camera Imou Ranger 2",
-    "brand": "TD",
+    "brand": "Imou",
     "category": "Thiết bị mạng",
-    "subTitle": "",
+    "loai": "Camera",
+    "subTitle": "Camera WiFi trong nhà xoay 360° 2K, đàm thoại 2 chiều",
     "unit": "chiếc",
-    "featured": false,
+    "featured": true,
+    "giaDuTinh": {
+      "tu": 550000,
+      "den": 750000,
+      "ghiChu": "chưa gồm thẻ nhớ"
+    },
     "image": "/images/cat_style_new/prod_1.png",
     "images": [
       "/images/cat_style_new/prod_1.png"
     ],
-    "noiBat": [],
-    "description": "",
-    "highlights": [],
-    "specs": {},
-    "huongDan": [],
+    "noiBat": [
+      { "icon": "hd", "nhan": "Độ phân giải", "giaTri": "2K QHD", "ghiChu": "Hình ảnh sắc nét" },
+      { "icon": "wifi", "nhan": "Kết nối", "giaTri": "WiFi / LAN", "ghiChu": "Xem từ xa qua App" },
+      { "icon": "moon", "nhan": "Hồng ngoại", "giaTri": "10m", "ghiChu": "Quan sát ban đêm" }
+    ],
+    "description": "Camera IP WiFi Imou Ranger 2 thiết kế nhỏ gọn cho gia đình và cửa hàng, hỗ trợ xoay ngang 355° quét toàn cảnh, phát hiện con người AI và báo động còi hú.",
+    "highlights": [
+      "Xoay ngang 355°, dọc -5° đến 80° bao quát không điểm mù",
+      "Phát hiện dáng người AI & tự động theo dõi chuyển động",
+      "Đàm thoại 2 chiều rõ nét, tích hợp còi cảnh báo"
+    ],
+    "specs": {
+      "Độ phân giải": "2K (2560 × 1440)",
+      "Ống kính": "3.6mm, góc nhìn 93°",
+      "Hồng ngoại": "10m ban đêm",
+      "Quay quét": "Ngang 355°, dọc -5° ~ 80°",
+      "Chống nước": "Trong nhà",
+      "Kết nối": "WiFi 2.4GHz / cổng LAN RJ45",
+      "Lưu trữ": "Thẻ nhớ microSD tối đa 256GB / Cloud",
+      "Nguồn điện": "DC 5V / 1A"
+    },
+    "huongDan": [
+      "Cắm nguồn 5V đi kèm, cài ứng dụng Imou Life trên điện thoại",
+      "Quét mã QR dưới đế camera để kết nối WiFi và định dạng thẻ nhớ"
+    ],
     "baoHanh": {
-      "thoiGian": "",
-      "doiTra": ""
+      "thoiGian": "24 tháng",
+      "doiTra": "1 đổi 1 trong 30 ngày đầu nếu lỗi kỹ thuật"
     },
     "thongTin": [
       {
         "tieuDe": "Thông tin sản phẩm",
         "noiDung": [
-          "Độ phân giải 2K",
-          "Xoay 360 độ giám sát toàn cảnh",
-          "Có màu vào ban đêm",
+          "Độ phân giải 2K, chuẩn nén H.265 tiết kiệm dung lượng",
+          "Xoay 360 độ giám sát toàn cảnh, theo dõi thông minh",
           "Phát hiện dáng người sử dụng công nghệ AI",
-          "chiều",
-          "Hỗ trợ lên đến 12 điểm preset",
-          "Hỗ trợ 3 chế độ hoạt động: màu ban đêm hồng ngoại ban đêm màu thông minh",
-          "Cảnh báo bằng còi báo động và đèn chớp",
-          "Hồng ngoại 30m đèn trợ sáng 20m",
-          "Thiết kế chống chịu thời tiết",
-          "Công nghệ video H.265",
-          "Tích hợp thông minh với Google Assistant & Amazon Alexa",
-          "Hỗ trợ thẻ MicroSD (lên đến 512 GB) & dịch vụ lưu trữ EZVIZ CloudPlay"
-        ]
-      },
-      {
-        "tieuDe": "kết nối",
-        "noiDung": [
-          "Nguồn DC 12V/1A",
-          "Tiêu chuẩn chống nước IP65"
+          "Cảnh báo bằng còi báo động tích hợp",
+          "Hỗ trợ thẻ MicroSD lên đến 256GB & lưu trữ Cloud"
         ]
       }
     ]
@@ -87,23 +121,49 @@
   {
     "id": "sp-1790043631113",
     "name": "Camera Hikvision DS-2CD1327G0",
-    "brand": "TD",
+    "brand": "Hikvision",
     "category": "Thiết bị mạng",
-    "subTitle": "",
+    "loai": "Camera",
+    "subTitle": "Camera IP ColorVu có màu 24/7, chuẩn ngoài trời IP67",
     "unit": "chiếc",
-    "featured": false,
+    "featured": true,
+    "giaDuTinh": {
+      "tu": 1150000,
+      "den": 1450000,
+      "ghiChu": "hỗ trợ PoE"
+    },
     "image": "/images/cat_style_new/prod_1.png",
     "images": [
       "/images/cat_style_new/prod_1.png"
     ],
-    "noiBat": [],
-    "description": "",
-    "highlights": [],
-    "specs": {},
-    "huongDan": [],
+    "noiBat": [
+      { "icon": "hd", "nhan": "Độ phân giải", "giaTri": "2MP Full HD", "ghiChu": "ColorVu có màu đêm" },
+      { "icon": "droplets", "nhan": "Chống nước", "giaTri": "IP67", "ghiChu": "Lắp ngoài trời" },
+      { "icon": "moon", "nhan": "Đèn trợ sáng", "giaTri": "30m", "ghiChu": "Có màu ban đêm" }
+    ],
+    "description": "Camera IP Hikvision DS-2CD1327G0-LUF công nghệ ColorVu cho hình ảnh có màu 24/7 ngay cả trong điều kiện thiếu sáng, phù hợp lắp đặt cổng, sân vườn và nhà xưởng.",
+    "highlights": [
+      "Công nghệ ColorVu khẩu độ F1.0 thu sáng vượt trội, có màu ban đêm",
+      "Chuẩn kháng bụi nước IP67 chịu nắng mưa bền bỉ",
+      "Hỗ trợ cấp nguồn qua cáp mạng PoE gọn gàng"
+    ],
+    "specs": {
+      "Độ phân giải": "2MP Full HD (1920 × 1080)",
+      "Ống kính": "2.8mm, góc nhìn 107°",
+      "Hồng ngoại": "Đèn trợ sáng trắng 30m (ColorVu)",
+      "Quay quét": "Cố định (Turret)",
+      "Chống nước": "IP67 (ngoài trời)",
+      "Kết nối": "RJ45 10/100M, hỗ trợ PoE",
+      "Lưu trữ": "Thẻ nhớ microSD tối đa 256GB / Đầu ghi NVR",
+      "Nguồn điện": "12V DC / PoE (802.3af)"
+    },
+    "huongDan": [
+      "Đi dây mạng Cat5e/Cat6 tới vị trí lắp và bấm đầu RJ45",
+      "Cấp nguồn qua Switch PoE hoặc Adapter 12V DC rồi gán vào đầu ghi NVR"
+    ],
     "baoHanh": {
-      "thoiGian": "",
-      "doiTra": ""
+      "thoiGian": "24 tháng",
+      "doiTra": "1 đổi 1 trong 30 ngày đầu nếu lỗi kỹ thuật"
     }
   }
 ]

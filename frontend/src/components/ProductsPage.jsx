@@ -27,7 +27,10 @@ export default function ProductsPage({
   initialCategory = 'Tất cả',
   onViewDetails,
   onGoHome,
-  onBack
+  onBack,
+  compareList = [],
+  onToggleCompare,
+  onOpenCompare
 }) {
   const dsDanhMuc = useDanhMuc();
   const [products, setProducts] = useState([]);
@@ -223,6 +226,17 @@ export default function ProductsPage({
             <SlidersHorizontal size={15} />
             Bộ lọc{activeCount > 0 ? ` (${activeCount})` : ''}
           </button>
+
+          {onOpenCompare && (
+            <button
+              type="button"
+              className={`pp-cmp-btn ${compareList.length > 0 ? 'has-items' : ''}`}
+              onClick={onOpenCompare}
+            >
+              <SlidersHorizontal size={15} />
+              So sánh ({compareList.length}/3)
+            </button>
+          )}
         </div>
       </header>
 
@@ -272,6 +286,8 @@ export default function ProductsPage({
                   product={p}
                   index={i}
                   onViewDetails={onViewDetails}
+                  isCompared={compareList.some((c) => c.id === p.id)}
+                  onToggleCompare={onToggleCompare}
                 />
               ))}
             </div>

@@ -132,54 +132,52 @@ export default function AdminApp() {
         </div>
       </header>
 
-      {moMenu && (
-        <>
-          <div className="qt-nen-menu" onClick={dongMenu} />
-          <nav className="qt-menu" aria-label="Menu quản trị">
-            <div className="qt-menu-dau">
-              {logo}
-              <button className="qt-menu-dong" onClick={dongMenu} aria-label="Đóng menu"><X size={20} /></button>
-            </div>
+      {moMenu && <div className="qt-nen-menu" onClick={dongMenu} />}
 
-            <div className="qt-menu-than">
-              {MENU.map((n) => (
-                <div key={n.nhom}>
-                  <p className="qt-menu-nhom">{n.nhom}</p>
-                  {n.muc.map(({ duong: d, nhan, moTa, Icon, them }) => (
-                    <div key={d} className={`qt-menu-muc${trang === d ? ' on' : ''}`}>
-                      <a href={`#/${d}`} onClick={dongMenu} aria-current={trang === d ? 'page' : undefined}>
-                        <span className="qt-menu-icon"><Icon size={18} /></span>
-                        <span className="qt-menu-chu">
-                          <strong>{nhan}</strong>
-                          <small>{moTa}</small>
-                        </span>
+      <div className="qt-khung-chinh">
+        <nav className={`qt-menu${moMenu ? ' mo' : ''}`} aria-label="Menu quản trị">
+          <div className="qt-menu-dau">
+            {logo}
+            <button className="qt-menu-dong" onClick={dongMenu} aria-label="Đóng menu"><X size={20} /></button>
+          </div>
+
+          <div className="qt-menu-than">
+            {MENU.map((n) => (
+              <div key={n.nhom}>
+                <p className="qt-menu-nhom">{n.nhom}</p>
+                {n.muc.map(({ duong: d, nhan, moTa, Icon, them }) => (
+                  <div key={d} className={`qt-menu-muc${trang === d ? ' on' : ''}`}>
+                    <a href={`#/${d}`} onClick={dongMenu} aria-current={trang === d ? 'page' : undefined}>
+                      <span className="qt-menu-icon"><Icon size={18} /></span>
+                      <span className="qt-menu-chu">
+                        <strong>{nhan}</strong>
+                        <small>{moTa}</small>
+                      </span>
+                    </a>
+                    {them && (
+                      <a
+                        className="qt-menu-them"
+                        href={`#/${d}/moi`}
+                        onClick={dongMenu}
+                        title={`Thêm ${nhan.toLowerCase()}`}
+                        aria-label={`Thêm ${nhan.toLowerCase()}`}
+                      >
+                        <Plus size={17} />
                       </a>
-                      {them && (
-                        <a
-                          className="qt-menu-them"
-                          href={`#/${d}/moi`}
-                          onClick={dongMenu}
-                          title={`Thêm ${nhan.toLowerCase()}`}
-                          aria-label={`Thêm ${nhan.toLowerCase()}`}
-                        >
-                          <Plus size={17} />
-                        </a>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
 
-            <div className="qt-menu-chan">
-              <a href="/"><ArrowLeft size={17} /> Về trang web</a>
-              <button onClick={dangXuat} className="dang-xuat"><LogOut size={17} /> Đăng xuất</button>
-            </div>
-          </nav>
-        </>
-      )}
+          <div className="qt-menu-chan">
+            <a href="/"><ArrowLeft size={17} /> Về trang web</a>
+            <button onClick={dangXuat} className="dang-xuat"><LogOut size={17} /> Đăng xuất</button>
+          </div>
+        </nav>
 
-      <main className="qt-than">
+        <main className="qt-than">
         {trang !== 'tong-quan' && !laForm && (
           <a className="qt-quaylai" href="#/tong-quan"><ArrowLeft size={15} /> Quay lại Tổng quan</a>
         )}
@@ -205,7 +203,8 @@ export default function AdminApp() {
             </div>
           </>
         )}
-      </main>
+        </main>
+      </div>
 
       {bao && <div className={`adm-bao ${bao.type}`} role="status">{bao.message}</div>}
     </div>
