@@ -1,4 +1,5 @@
-const API_BASE = '/api';
+const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const API_BASE = `${API_ORIGIN}/api`;
 
 // Token quan tri giu trong sessionStorage: dong tab la mat, khong dinh len may khach
 const KEY_TOKEN = 'cameratd_admin_token';
