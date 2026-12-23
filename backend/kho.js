@@ -1,5 +1,5 @@
 // ================= KHO DU LIEU =================
-// Co DATABASE_URL (Postgres - Neon/Supabase/Render) thi luu tren mang:
+// Co DATABASE_URL (Postgres - Neon/Supabase) thi luu tren mang:
 // deploy lai, server ngu day, doi may... du lieu van con.
 // Khong co thi luu file JSON trong backend/data nhu truoc, tien chay thu o may minh.
 //
@@ -35,14 +35,14 @@ const boNho = new Map();     // ten -> du lieu da doc tu DB
 const moKho = async (macDinhs) => {
   if (!process.env.DATABASE_URL) {
     console.warn('[CANH BAO] Chua dat DATABASE_URL - dang luu file trong backend/data.'
-      + ' Chay that tren Render se mat du lieu moi lan deploy.');
+      + ' Chay tren Vercel khong ghi duoc file (o dia chi doc), can dat DATABASE_URL.');
     return 'file';
   }
 
   const { Pool } = require('pg');
   const poolMoi = new Pool({
     connectionString: process.env.DATABASE_URL,
-    // Neon/Supabase/Render deu bat buoc SSL; Postgres chay ngay tren may thi khong co
+    // Neon/Supabase deu bat buoc SSL; Postgres chay ngay tren may thi khong co
     ssl: /localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL) ? false : { rejectUnauthorized: false },
     max: 3,
     connectionTimeoutMillis: 8000

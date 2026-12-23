@@ -23,6 +23,7 @@ Mô hình kiến trúc: **Client–Server (Modular Monolith)**.
 ├── frontend/                 # Giao diện React 19 + Vite
 │   ├── public/               # Tài nguyên tĩnh & ảnh giao diện
 │   ├── scripts/              # Script kiểm thử giao diện quản trị
+│   ├── vercel.json           # Cấu hình Vercel rewrites (/api/* -> backend) và SPA fallback
 │   └── src/
 │       ├── assets/           # Tài nguyên đóng gói bởi Vite
 │       ├── components/       # Component giao diện khách & trang quản trị (/admin)
@@ -33,11 +34,7 @@ Mô hình kiến trúc: **Client–Server (Modular Monolith)**.
 │       ├── App.css           # CSS bổ sung
 │       └── admin.css         # CSS trang quản trị
 │
-├── server/                   # Cầu nối Start Command cũ trên Render
-│   └── index.js              # Trỏ sang backend/index.js
-│
 ├── package.json              # Script điều phối dev / build / test / lint
-├── render.yaml               # Cấu hình deploy 1 service trên Render
 └── start.js                  # Chạy song song backend & frontend khi dev
 ```
 
@@ -52,4 +49,3 @@ Mô hình kiến trúc: **Client–Server (Modular Monolith)**.
 | `backend/test/` | Kiểm thử API, kho dữ liệu, middleware và hàm tiện ích. |
 | `frontend/src/components/` | Giao diện người dùng cuối (trưng bày sản phẩm, công trình) và giao diện quản trị (`/admin`). |
 | `frontend/src/utils/` | Lớp giao tiếp API (`api.js`), quản lý lịch sử Back (`luiVe.js`), xử lý ảnh và mẫu dữ liệu. |
-| `server/` | Tương thích ngược với lệnh khởi chạy cũ trên Render. |

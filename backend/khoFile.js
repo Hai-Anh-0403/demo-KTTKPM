@@ -2,7 +2,7 @@
 // Neon Object Storage - kho file S3 nam cung tai khoan Neon, goi mien phi 5GB.
 // File KHONG di qua server minh:
 //  - Luc dang: server chi ky "giay phep" 15 phut, trinh duyet tu tai thang len kho.
-//    Video 50MB cung khong lam nghen server Render (RAM 512MB).
+//    Video 50MB cung khong lam nghen serverless function tren Vercel.
 //  - Luc khach xem: anh/video tai thang tu kho ve may khach.
 // Chua dat bien moi truong thi tat, he thong quay ve cach cu (anh cat trong kho du lieu).
 const { kyTaiLen: kyPut, goi } = require('./kyS3');

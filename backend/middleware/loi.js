@@ -1,4 +1,4 @@
-// Middleware bat ngoai le tap trung va ghi structured JSON log (Render Logs).
+// Middleware bat ngoai le tap trung va ghi structured JSON log (Vercel Runtime Logs).
 const ghiLog = (muc, suKien, chiTiet = {}) => {
   const dong = JSON.stringify({
     luc: new Date().toISOString(),

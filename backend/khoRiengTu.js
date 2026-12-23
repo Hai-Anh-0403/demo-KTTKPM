@@ -1,6 +1,6 @@
 // ================= KHO FILE RIENG TU (anh khach hang) =================
 // Mot bucket Neon Object Storage de che do KHONG cong khai. Anh khach hang di qua server minh:
-//  - luc dang: server ghi len bucket bang khoa bi mat (khoa chi nam trong bien moi truong cua Render)
+//  - luc dang: server ghi len bucket bang khoa bi mat (khoa chi nam trong bien moi truong tren Vercel)
 //  - luc xem: chi quan tri da dang nhap moi doc duoc, server doc tu bucket roi tra ve
 // Chua dat 4 bien NEON_S3_RT_* thi tat, anh van cat trong kho du lieu nhu truoc.
 const { goi } = require('./kyS3');

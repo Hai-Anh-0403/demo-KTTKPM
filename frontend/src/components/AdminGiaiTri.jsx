@@ -8,7 +8,7 @@ const KHO = {
   'kho-neon': { chu: 'Lưu trên kho Neon', an: true, nhac: 'Ảnh và video nằm trên kho file Neon, deploy lại không mất' },
   cloudinary: { chu: 'Lưu trên Cloudinary', an: true, nhac: 'File nằm trên Cloudinary, deploy lại không mất' },
   'kho-du-lieu': { chu: 'Ảnh an toàn, video chưa', an: false, nhac: 'Ảnh cất trong kho dữ liệu nên còn; video nằm trên đĩa máy chủ, deploy lại sẽ mất' },
-  may: { chu: 'Lưu trên máy (chạy thử)', an: false, nhac: 'Chưa đặt kho ngoài: file nằm trên máy này, deploy lên Render sẽ mất' }
+  may: { chu: 'Lưu trên máy (chạy thử)', an: false, nhac: 'Chưa đặt kho ngoài: file nằm trên máy này, deploy lên Vercel sẽ không lưu được' }
 };
 
 function NhanKho({ cheDo }) {

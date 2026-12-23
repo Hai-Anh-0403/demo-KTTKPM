@@ -17,7 +17,7 @@ npm run install:all      # cài backend + frontend
 npm run dev              # cả hai: backend :5001, frontend :5174 (Vite proxy /api → 5001)
 npm run dev:frontend     # chỉ giao diện
 npm run dev:backend      # chỉ API
-npm run build            # bản build Render: cài sạch rồi vite build → frontend/dist
+npm run build            # cài sạch rồi vite build → frontend/dist
 npm --prefix frontend run lint     # oxlint
 node backend/kho.test.js           # test kho dữ liệu chế độ file (phải KHÔNG đặt DATABASE_URL)
 npm --prefix frontend run thu:menu # cần `npm run dev` đang chạy: Chrome headless bấm từng mục menu quản trị + Back
@@ -28,15 +28,15 @@ Chụp màn hình kiểm tra bằng Chrome headless lên trang này, vì headles
 
 ## Kiến trúc
 
-Web **trưng bày** (không giỏ hàng/thanh toán) + trang **quản trị nội bộ** tại `/admin`. Deploy 1 service Render
-gói Free: `backend/index.js` vừa trả `/api/*` vừa phục vụ `frontend/dist` (route cuối `/{*path}` trả `index.html`).
-`server/index.js` chỉ là cầu nối cho Start Command cũ trên Render, không có logic.
+Web **trưng bày** (không giỏ hàng/thanh toán) + trang **quản trị nội bộ** tại `/admin`. Deploy 2 project trên Vercel:
+frontend (`frontend/`, proxy `/api/*` sang backend qua `frontend/vercel.json`) và backend (`backend/index.js` export Express `app`).
+Khi chạy local, `backend/index.js` vừa trả `/api/*` vừa phục vụ `frontend/dist` (route cuối `/{*path}` trả `index.html`).
 
 **Backend** (Express 5, CommonJS, gần như mọi route nằm trong `backend/index.js`):
 - `kho.js` — lớp lưu dữ liệu. Có `DATABASE_URL` thì dùng Postgres với **một bảng** `du_lieu(ten, noi_dung jsonb)`,
   mỗi "kho" (`products`, `projects`, `settings`, `danh-muc`, `ghi-chu`, `cham-cong`, `khach-hang`, …) là một dòng;
   toàn bộ được đọc vào bộ nhớ lúc khởi động, route đọc từ bộ nhớ (`kho.doc`) và ghi qua `kho.ghi`.
-  Không có biến thì lùi về file `backend/data/<ten>.json` (ghi file tạm rồi đổi tên). Ổ đĩa Render mất mỗi lần deploy.
+  Không có biến thì lùi về file `backend/data/<ten>.json` (ghi file tạm rồi đổi tên). Ổ đĩa Vercel chỉ đọc — chạy production cần đặt `DATABASE_URL`.
 - `khoFile.js` + `kyS3.js` — kho file công khai Neon Object Storage (`NEON_S3_*`). Server chỉ ký URL tải lên
   (`/api/tai-len/chu-ky`), trình duyệt tải thẳng file lên bucket; ảnh được nén trên máy trước khi tải. Chưa cấu hình
   thì ảnh lưu vào bảng ảnh của `kho.js` (phục vụ qua `/api/anh/:id`), video lưu đĩa.

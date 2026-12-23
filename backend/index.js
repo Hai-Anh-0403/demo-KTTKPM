@@ -25,7 +25,7 @@ const { dangKyGhiChu } = require('./modules/ghiChu');
 const { dangKySaoLuu } = require('./modules/saoLuu');
 
 const app = express();
-// Render dung proxy o truoc: bat cai nay moi doc duoc dia chi IP that cua khach
+// Vercel/reverse proxy o truoc: bat cai nay moi doc duoc dia chi IP that cua khach
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5001;
 
@@ -54,7 +54,7 @@ const boGioiHanApi = taoGioiHan({
 });
 app.use('/api', boGioiHanApi);
 
-// ---- Health check (Render & UptimeRobot) ----
+// ---- Health check ----
 const traSucKhoe = (req, res) => {
   res.json({ status: 'ok', time: new Date().toISOString() });
 };
@@ -149,12 +149,6 @@ if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   khoiDongKho().then(() => {
     app.listen(PORT, '0.0.0.0', () => {
       ghiLog('info', 'server_started', { port: PORT });
-      // Giu Render goi Free khoi ngu sau 15 phut khong co truy cap
-      if (process.env.RENDER_EXTERNAL_URL) {
-        setInterval(() => {
-          fetch(`${process.env.RENDER_EXTERNAL_URL}/api/categories`).catch(() => {});
-        }, 10 * 60 * 1000).unref();
-      }
     });
   }).catch((err) => {
     ghiLog('error', 'server_boot_failed', { message: err.message });

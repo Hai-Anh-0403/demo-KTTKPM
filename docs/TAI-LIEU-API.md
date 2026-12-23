@@ -8,7 +8,7 @@ Tài liệu mô tả toàn bộ REST API của hệ thống Monolith Express (`b
 
 ### Base URL
 - **Môi trường phát triển (local):** `http://localhost:5001` (hoặc qua proxy Vite tại `http://localhost:5174`)
-- **Production:** URL dịch vụ Render (Express phục vụ cả `/api/*` và bản build React).
+- **Production:** Backend Vercel (`https://demo-kttkpm.vercel.app`), được frontend Vercel (`https://demo-kttkpm-298j.vercel.app`) proxy qua `/api/*`.
 
 ### Xác thực (Authentication)
 - Các API quản trị yêu cầu header:

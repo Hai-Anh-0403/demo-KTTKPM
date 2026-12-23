@@ -1,5 +1,5 @@
 // Middleware gioi han luu luong theo IP (mac dinh 60 yeu cau / 60 giay / IP - QAS-6, NFR-04).
-// Dem trong bo nho, phu hop kien truc 1 tien trinh Monolith tren Render.
+// Dem trong bo nho theo tung instance server.
 const taoGioiHan = ({
   toiDa = Number(process.env.API_RATE_LIMIT_MAX) || 60,
   cuaSoMs = Number(process.env.API_RATE_LIMIT_WINDOW_MS) || 60 * 1000,
