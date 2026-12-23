@@ -420,3 +420,11 @@ test('QAS-6 (HTTP): chan dung tu request thu 61 trong 60 giay tren /api/*', asyn
   const rHealth = await goi('/api/health');
   assert.equal(rHealth.status, 200);
 });
+
+test('Vercel compatibility: default export cua backend/index.js la Express app function', () => {
+  const exported = require('../index');
+  assert.equal(typeof exported, 'function');
+  assert.equal(exported.app, exported);
+  assert.equal(typeof exported.khoiDongKho, 'function');
+  assert.equal(typeof exported.boGioiHanApi, 'function');
+});

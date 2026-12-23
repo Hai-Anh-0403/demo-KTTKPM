@@ -40,40 +40,49 @@ const moKho = async (macDinhs) => {
   }
 
   const { Pool } = require('pg');
-  pool = new Pool({
+  const poolMoi = new Pool({
     connectionString: process.env.DATABASE_URL,
     // Neon/Supabase/Render deu bat buoc SSL; Postgres chay ngay tren may thi khong co
     ssl: /localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL) ? false : { rejectUnauthorized: false },
-    max: 3
+    max: 3,
+    connectionTimeoutMillis: 8000
   });
   // Kho ngu / mat mang lam dut ket noi dang ranh -> chi ghi log, dung de sap server
-  pool.on('error', (err) => console.error('[KHO] Ket noi dut:', err.message));
+  poolMoi.on('error', (err) => console.error('[KHO] Ket noi dut:', err.message));
 
-  await pool.query(`CREATE TABLE IF NOT EXISTS du_lieu (
-    ten     text PRIMARY KEY,
-    noi_dung jsonb NOT NULL,
-    sua_luc timestamptz NOT NULL DEFAULT now()
-  )`);
+  try {
+    await poolMoi.query(`CREATE TABLE IF NOT EXISTS du_lieu (
+      ten     text PRIMARY KEY,
+      noi_dung jsonb NOT NULL,
+      sua_luc timestamptz NOT NULL DEFAULT now()
+    )`);
 
-  // Bang rieng cho anh quan tri tai len (file nhi phan, khong nhet chung vao jsonb)
-  await pool.query(`CREATE TABLE IF NOT EXISTS anh (
-    id      text PRIMARY KEY,
-    kieu    text NOT NULL,
-    du_lieu bytea NOT NULL,
-    tao_luc timestamptz NOT NULL DEFAULT now()
-  )`);
+    // Bang rieng cho anh quan tri tai len (file nhi phan, khong nhet chung vao jsonb)
+    await poolMoi.query(`CREATE TABLE IF NOT EXISTS anh (
+      id      text PRIMARY KEY,
+      kieu    text NOT NULL,
+      du_lieu bytea NOT NULL,
+      tao_luc timestamptz NOT NULL DEFAULT now()
+    )`);
 
-  const { rows } = await pool.query('SELECT ten, noi_dung FROM du_lieu');
-  rows.forEach((r) => boNho.set(r.ten, r.noi_dung));
+    const { rows } = await poolMoi.query('SELECT ten, noi_dung FROM du_lieu');
+    boNho.clear();
+    rows.forEach((r) => boNho.set(r.ten, r.noi_dung));
+    pool = poolMoi;
 
-  for (const [ten, macDinh] of Object.entries(macDinhs)) {
-    if (boNho.has(ten)) continue;
-    const cu = docFile(ten, macDinh);
-    await ghi(ten, cu);
-    console.log(`[KHO] Da chuyen "${ten}" tu file len co so du lieu`);
+    for (const [ten, macDinh] of Object.entries(macDinhs)) {
+      if (boNho.has(ten)) continue;
+      const cu = docFile(ten, macDinh);
+      await ghi(ten, cu);
+      console.log(`[KHO] Da chuyen "${ten}" tu file len co so du lieu`);
+    }
+    console.log('[KHO] Dang luu tren co so du lieu, deploy lai khong mat');
+    return 'db';
+  } catch (err) {
+    pool = null;
+    await poolMoi.end().catch(() => {});
+    throw err;
   }
-  console.log('[KHO] Dang luu tren co so du lieu, deploy lai khong mat');
-  return 'db';
 };
 
 // Tra ban sao: route co sua/sap xep tren ket qua cung khong lam lech ban trong bo nho

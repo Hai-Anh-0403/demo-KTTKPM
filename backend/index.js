@@ -61,6 +61,57 @@ const traSucKhoe = (req, res) => {
 app.get('/health', traSucKhoe);
 app.get('/api/health', traSucKhoe);
 
+// ---- Khoi dong kho du lieu (cached promise, an toan cho ca monolith & serverless) ----
+let khoSanSangPromise = null;
+const khoiDongKho = () => {
+  if (!khoSanSangPromise) {
+    khoSanSangPromise = (async () => {
+      const cheDo = await kho.moKho(KHO_MAC_DINH);
+
+      // Chuyen tep dinh kem ghi chu cuc bo len bang anh Postgres (neu vua chuyen sang DB)
+      if (kho.dangDungDB() && fs.existsSync(THU_MUC_TEP)) {
+        let moi = 0;
+        for (const ten of fs.readdirSync(THU_MUC_TEP)) {
+          try {
+            if (await kho.docAnh(ten)) continue;
+            if (await kho.ghiAnh(ten, 'application/octet-stream', fs.readFileSync(path.join(THU_MUC_TEP, ten)))) moi += 1;
+          } catch (err) { console.error(`[KHO] Khong chuyen duoc tep ${ten}:`, err.message); }
+        }
+        if (moi) console.log(`[KHO] Da chuyen ${moi} tep dinh kem ghi chu tu may len co so du lieu`);
+      }
+
+      // Chuyen anh khach hang tu bang anh Postgres sang bucket rieng tu (neu vua bat NEON_S3_RT_*)
+      if (kho.dangDungDB() && khoRiengTu.dangBat()) {
+        let chuyen = 0;
+        try {
+          for (const a of (await kho.lietKeAnh()).filter((x) => laAnhKhach(x.id))) {
+            const x = await kho.docAnh(a.id);
+            if (x && await khoRiengTu.ghi(a.id, a.kieu, x.du_lieu)) { await kho.xoaAnh(a.id); chuyen += 1; }
+          }
+        } catch (err) { console.error('[KHO RIENG] Loi khi chuyen anh:', err.message); }
+        if (chuyen) console.log(`[KHO RIENG] Da chuyen ${chuyen} anh khach hang sang bucket rieng tu`);
+      }
+
+      if (khoFile.dangBat()) khoFile.datPhepTrinhDuyet();
+      return cheDo;
+    })().catch((err) => {
+      khoSanSangPromise = null;
+      throw err;
+    });
+  }
+  return khoSanSangPromise;
+};
+
+// Dam bao kho du lieu da san sang truoc khi xu ly API (can thiet cho serverless nhu Vercel)
+app.use('/api', async (req, res, next) => {
+  try {
+    await khoiDongKho();
+    return next();
+  } catch (err) {
+    return next(err);
+  }
+});
+
 // ---- Dang ky cac module nghiep vu (Modular Monolith) ----
 dangKyXacThuc(app, { cld });
 dangKyTaiLen(app, { canQuyen });
@@ -79,47 +130,22 @@ app.use('/api', (req, res) => {
 app.use('/images/tai-len', express.static(path.join(__dirname, '..', 'frontend', 'public', 'images', 'tai-len'), { maxAge: '7d' }));
 
 const CLIENT_DIST = path.join(__dirname, '..', 'frontend', 'dist');
+const CLIENT_INDEX = path.join(CLIENT_DIST, 'index.html');
 app.use(express.static(CLIENT_DIST, { maxAge: '1y', index: false }));
 app.get('/{*path}', (req, res) => {
-  res.sendFile(path.join(CLIENT_DIST, 'index.html'));
+  if (fs.existsSync(CLIENT_INDEX)) {
+    return res.sendFile(CLIENT_INDEX);
+  }
+  if (req.path === '/') {
+    return res.json({ status: 'ok', service: 'cameratd-backend', health: '/api/health' });
+  }
+  return res.status(404).json({ error: 'Không tìm thấy đường dẫn: ' + req.originalUrl });
 });
 
 // Middleware bat ngoai le tap trung: luon tra JSON chuan va ghi structured JSON log
 app.use(xuLyLoi);
 
-// ---- Khoi dong kho du lieu & server ----
-const khoiDongKho = async () => {
-  const cheDo = await kho.moKho(KHO_MAC_DINH);
-
-  // Chuyen tep dinh kem ghi chu cuc bo len bang anh Postgres (neu vua chuyen sang DB)
-  if (kho.dangDungDB() && fs.existsSync(THU_MUC_TEP)) {
-    let moi = 0;
-    for (const ten of fs.readdirSync(THU_MUC_TEP)) {
-      try {
-        if (await kho.docAnh(ten)) continue;
-        if (await kho.ghiAnh(ten, 'application/octet-stream', fs.readFileSync(path.join(THU_MUC_TEP, ten)))) moi += 1;
-      } catch (err) { console.error(`[KHO] Khong chuyen duoc tep ${ten}:`, err.message); }
-    }
-    if (moi) console.log(`[KHO] Da chuyen ${moi} tep dinh kem ghi chu tu may len co so du lieu`);
-  }
-
-  // Chuyen anh khach hang tu bang anh Postgres sang bucket rieng tu (neu vua bat NEON_S3_RT_*)
-  if (kho.dangDungDB() && khoRiengTu.dangBat()) {
-    let chuyen = 0;
-    try {
-      for (const a of (await kho.lietKeAnh()).filter((x) => laAnhKhach(x.id))) {
-        const x = await kho.docAnh(a.id);
-        if (x && await khoRiengTu.ghi(a.id, a.kieu, x.du_lieu)) { await kho.xoaAnh(a.id); chuyen += 1; }
-      }
-    } catch (err) { console.error('[KHO RIENG] Loi khi chuyen anh:', err.message); }
-    if (chuyen) console.log(`[KHO RIENG] Da chuyen ${chuyen} anh khach hang sang bucket rieng tu`);
-  }
-
-  if (khoFile.dangBat()) khoFile.datPhepTrinhDuyet();
-  return cheDo;
-};
-
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   khoiDongKho().then(() => {
     app.listen(PORT, '0.0.0.0', () => {
       ghiLog('info', 'server_started', { port: PORT });
@@ -136,4 +162,7 @@ if (process.env.NODE_ENV !== 'test') {
   });
 }
 
-module.exports = { app, khoiDongKho, boGioiHanApi };
+app.app = app;
+app.khoiDongKho = khoiDongKho;
+app.boGioiHanApi = boGioiHanApi;
+module.exports = app;
